@@ -37,7 +37,7 @@
     $$('canvas[data-style]').forEach(cv => cv.getContext('2d').drawImage(T.swatch(byId(cv.dataset.style), 480, 600, { across: 0.85 }), 0, 0));
     fillGrid($('#newRail'), newList());
     // CTA — большая плита
-    const ct = byId('calacatta-gold-60x120') || CAT[0];
+    const ct = byId('rj612005s') || CAT[0];
     $('#ctaCanvas').getContext('2d').drawImage(T.swatch(ct, 1200, 500, { across: 2.2 }), 0, 0);
     observeReveal();
   }

@@ -33,7 +33,7 @@ server/                 сервер на .NET
 ```bash
 cd server
 dotnet run -- set-password     # один раз: пароль админки
-dotnet run                     # сайт: http://127.0.0.1:3000, админка: http://127.0.0.1:3000/admin
+dotnet run                     # сайт: http://127.0.0.1:3000, админка: http://127.0.0.1:3000/alisher-admin83
 ```
 
 ## Установка на сервер (Ubuntu 24.04) и домен
@@ -55,8 +55,8 @@ dotnet run                     # сайт: http://127.0.0.1:3000, админка
    WorkingDirectory=/opt/tile-shop
    ExecStart=/usr/bin/dotnet /opt/tile-shop/app/TileShop.Server.dll
    Environment=PORT=3000
-   # Секретный адрес админки: https://ваш-домен/kamron-panel
-   Environment=ADMIN_PATH=kamron-panel
+   # Секретный адрес админки: https://ваш-домен/alisher-admin83
+   Environment=ADMIN_PATH=alisher-admin83
    # Необязательно: админка только с этих IP
    # Environment=ADMIN_IPS=1.2.3.4
    # Необязательно: заказы ещё и в Telegram
@@ -90,12 +90,12 @@ dotnet run                     # сайт: http://127.0.0.1:3000, админка
 
 ## Как зайти в админку
 **Один раз на сервере:** пароль — `sudo dotnet app/TileShop.Server.dll set-password` (из `/opt/tile-shop`);
-секретный адрес — `Environment=ADMIN_PATH=kamron-panel` в службе, затем `sudo systemctl restart tile-shop`.
+секретный адрес — `Environment=ADMIN_PATH=alisher-admin83` в службе, затем `sudo systemctl restart tile-shop`.
 
 **Каждый раз:**
 1. Программа **«3D Kamron Заказы»** (удобнее всего): при первом запуске «⋮ → Адрес сайта» — впишите
-   `https://ваш-домен.uz` и `kamron-panel`; затем пароль → «Войти». Вход запоминается на 30 дней.
-   Или в браузере: `https://ваш-домен.uz/kamron-panel` (по `/admin` админки нет — так задумано).
+   `https://ваш-домен.uz` и `alisher-admin83`; затем пароль → «Войти». Вход запоминается на 30 дней.
+   Или в браузере: `https://ваш-домен.uz/alisher-admin83` (по `/admin` админки нет — так задумано).
 2. Разделы: **Заказы**, **Товары**, **Магазин** (настройки).
 3. Впервые: «Магазин» — телефон, Telegram, адрес, реквизиты, цифры на главной → «Сохранить».
 

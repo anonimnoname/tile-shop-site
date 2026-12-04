@@ -21,7 +21,7 @@
           <canvas data-cl="${t.id}" width="96" height="96"></canvas>
           <div class="cl-info"><b>${esc(t.name)}</b><small>${t.w}×${t.h} см · ${esc(it.note || '')}</small>
             <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Меньше">−</button><input data-qi="${i}" inputmode="numeric" value="${it.boxes}" aria-label="Коробок"><button data-q="${i}" data-d="1" aria-label="Больше">+</button><span>кор. · ${(it.boxes * t.box).toFixed(2)} м²</span></div></div>
-          <div class="cl-sum">${money(it.boxes * t.box * t.price)}<button class="cl-del" data-del="${i}" aria-label="Удалить">Удалить</button></div></div>`).join('');
+          <div class="cl-sum">${t.price ? money(it.boxes * t.box * t.price) : 'по запросу'}<button class="cl-del" data-del="${i}" aria-label="Удалить">Удалить</button></div></div>`).join('');
         $$('canvas[data-cl]', list).forEach(cv => cv.getContext('2d').drawImage(T.swatch(byId(cv.dataset.cl), 96, 96, { across: 2 }), 0, 0));
       }
       const tt = total();

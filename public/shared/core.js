@@ -45,8 +45,8 @@
         <span class="card-size">${sizeTitle(t)} см</span></div>
       <div class="card-body">
         <h3>${esc(t.name)}</h3>
-        <p class="meta">${esc(t.finish || '')}${t.country ? ' · ' + esc(t.country) : ''} · ${t.use.map(u => USE[u]).filter(Boolean).join(', ')}</p>
-        <div class="price">${money(t.price)}<small>/м²</small>${S.usdRate ? `<span class="usd">${usd(t.price)} за м² · ${t.box} м² в коробке</span>` : ''}</div>
+        <p class="meta"><span>${esc(t.collection || t.finish || '')}</span>${t.country ? ' · ' + esc(t.country) : ''} · ${t.use.map(u => USE[u]).filter(Boolean).join(', ')}</p>
+        <div class="price">${t.price ? `${money(t.price)}<small>/м²</small>${S.usdRate ? `<span class="usd">${usd(t.price)} за м² · ${t.box} м² в коробке</span>` : ''}` : `<span class="ask">Цена по запросу</span><span class="usd">${t.box} м² в коробке</span>`}</div>
         <div class="card-foot"><button class="btn btn-sm" data-try="${esc(t.id)}">Примерить в 3D</button><button class="btn btn-sm btn-ghost" data-buy="${esc(t.id)}" aria-label="В корзину">＋</button></div>
       </div></article>`;
   }

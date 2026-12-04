@@ -84,31 +84,31 @@
       bath: {
         shape: 'rect', W: 3.0, D: 2.6, H: 2.7, poly: PL.SHAPES.rect.make(3.0, 2.6),
         grout: '#f4f3ef', groutMm: 2, showTiles: true,
-        wall: surf('calacatta-gold-60x120', undefined, 'wall'),
-        wallLow: surf('nero-marquina-80x135', { enabled: false, height: 1.2 }, 'wall'),
-        accent: surf('onyx-honey-75x150', { enabled: false }, 'wall'),
-        floor: surf('nero-marquina-80x135')
+        wall: surf('rj612005s', undefined, 'wall'),
+        wallLow: surf('yjm126g01a', { enabled: false, height: 1.2 }, 'wall'),
+        accent: surf('ymr715x018', { enabled: false }, 'wall'),
+        floor: surf('ymr612x101')
       },
       wc: {
         shape: 'rect', W: 1.3, D: 1.9, H: 2.6, poly: PL.SHAPES.rect.make(1.3, 1.9),
         grout: '#d9d6d0', groutMm: 2, showTiles: true,
-        wall: surf('microcement-sand-75x150', undefined, 'wall'),
-        wallLow: surf('solid-graphite-80x135', { enabled: false, height: 1.2 }, 'wall'),
-        accent: surf('nero-marquina-80x135', { enabled: true }, 'wall'),
-        floor: surf('concrete-grey-60x120')
+        wall: surf('ymr715x020', undefined, 'wall'),
+        wallLow: surf('yjm157g11', { enabled: false, height: 1.2 }, 'wall'),
+        accent: surf('ymr715x022', { enabled: true }, 'wall'),
+        floor: surf('tm1501b')
       },
       kitchen: {
         shape: 'rect', W: 3.2, D: 3.0, H: 2.7, poly: PL.SHAPES.rect.make(3.2, 3.0),
         grout: '#f4f3ef', groutMm: 2, paint: '#f3efe8', showTiles: true,
-        apron: surf('onyx-pearl-60x120', { rotate: true }, 'wall'),
-        walls: surf('solid-ivory-60x120', { enabled: false }, 'wall'),
-        floor: surf('microcement-sand-75x150')
+        apron: surf('ymr715x011', { rotate: true }, 'wall'),
+        walls: surf('yjm126g31', { enabled: false }, 'wall'),
+        floor: surf('ymr715x003')
       },
       living: {
         shape: 'L', W: 4.6, D: 4.2, H: 2.7, poly: PL.SHAPES.L.make(4.6, 4.2),
         grout: '#a3a19c', groutMm: 2, paint: '#e6e1d8', showTiles: true,
-        floor: surf('travertine-classic-60x120'),
-        accent: surf('onyx-honey-75x150', { enabled: false }, 'wall')
+        floor: surf('ymr715x021'),
+        accent: surf('ymr715x018', { enabled: false }, 'wall')
       },
       plinth: {
         HW: 10, HD: 8, Y: 45, grout: '#a3a19c', groutMm: 5, paint: '#efe6d6',
@@ -335,7 +335,7 @@
   let editor = null, floorCount = null;
 
   function renderTabs() {
-    $('#roomTabs').innerHTML = Object.entries(ROOMS).map(([k, r]) =>
+    $('#roomTabs').innerHTML = Object.entries(ROOMS).filter(([k]) => k !== 'plinth' || CAT.some(t => t.use.includes('plinth') || t.use.includes('outdoor'))).map(([k, r]) =>
       `<button class="tab${state.room === k ? ' active' : ''}" data-room="${k}" role="tab" aria-selected="${state.room === k}"><span aria-hidden="true">${r.icon}</span> ${r.title}</button>`).join('');
   }
 
@@ -378,7 +378,7 @@
         <div class="p-body">
         <div class="tile-strip" role="listbox" aria-label="${sd.label}">${tiles.map(t =>
           `<button class="sw${t.id === sf.tile ? ' sel' : ''}" data-pick="${sd.key}" data-id="${t.id}" data-q="${esc((t.name + ' ' + t.w + 'x' + t.h + ' ' + t.h + 'x' + t.w).toLowerCase())}" title="${t.name} ${t.w}×${t.h}" role="option" aria-selected="${t.id === sf.tile}"><canvas data-swatch="${t.id}" width="112" height="112"></canvas></button>`).join('')}</div>
-        <div class="sel-info"><b>${tile.name}</b> · ${tile.w}×${tile.h} см · ${money(tile.price)}/м²${tile.inStock ? '' : ' · <span class="warn">под заказ</span>'}</div>
+        <div class="sel-info"><b>${tile.name}</b> · ${tile.w}×${tile.h} см · ${tile.price ? money(tile.price) + '/м²' : 'цена по запросу'}${tile.inStock ? '' : ' · <span class="warn">под заказ</span>'}</div>
         <div class="row">
           ${`<select data-layout="${sd.key}" aria-label="Раскладка">${layoutsFor(tile).map(l => `<option value="${l}"${l === sf.layout ? ' selected' : ''}>${LAYOUTS[l]}</option>`).join('')}</select>`}
           ${tile.w !== tile.h && sf.layout !== 'herringbone' ? `<button class="chip${sf.rotate ? ' on' : ''}" data-rotate="${sd.key}">⟲ Повернуть 90°</button>` : ''}
@@ -599,8 +599,8 @@
       <table><thead><tr><th>Поверхность</th><th>Площадь</th><th>Коробок</th><th>Сумма</th></tr></thead><tbody>
       ${rr.map(r => `<tr><td><b>${r.name}</b><small>${r.tile.name}, ${r.tile.w}×${r.tile.h}, ${LAYOUTS[r.layout].toLowerCase()}</small></td>
         <td>${r.area.toFixed(2)} м²<small>${r.note}</small></td>
-        <td>${r.boxes}<small>${r.m2.toFixed(2)} м² · ${r.pieces} шт</small></td><td>${money(r.sum)}</td></tr>`).join('')}
-      </tbody><tfoot><tr><td colspan="2">Итого примерно</td><td class="tf-sp"></td><td>${money(total)}<small class="usd">${usd(total)}</small></td></tr></tfoot></table>
+        <td>${r.boxes}<small>${r.m2.toFixed(2)} м² · ${r.pieces} шт</small></td><td>${r.tile.price ? money(r.sum) : '<small>по запросу</small>'}</td></tr>`).join('')}
+      </tbody><tfoot><tr><td colspan="2">Итого примерно</td><td class="tf-sp"></td><td>${money(total)}<small class="usd">${usd(total)}</small>${rr.some(r => !r.tile.price) ? '<small class="usd">Часть цен уточнит продавец</small>' : ''}</td></tr></tfoot></table>
       <p class="note">Пол считается по настоящей раскладке плиток на вашем плане; мелкие куски подрезки режутся из одной плитки. Стены считаются по площади за вычетом двери, с запасом. Точное количество проверит продавец. Клей и затирка в расчёт не входят.</p>`;
   }
 

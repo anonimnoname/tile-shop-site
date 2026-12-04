@@ -53,139 +53,19 @@
   ],
   "products": [
     {
-      "id": "calacatta-gold-60x120",
-      "name": "Калакатта Голд",
-      "collection": "Marmo Lux",
-      "country": "Индия",
-      "style": "marble",
-      "w": 60,
-      "h": 120,
-      "price": 245000,
-      "box": 1.44,
-      "finish": "Полированный",
-      "inStock": true,
-      "isNew": true,
-      "use": [
-        "wall",
-        "floor"
-      ],
-      "cats": [
-        "bath",
-        "kitchen",
-        "floor",
-        "universal"
-      ],
-      "material": {
-        "type": "marble",
-        "base": "#f3f0ea",
-        "vein": "#8f7c62",
-        "veinAlpha": 0.6,
-        "gloss": 1,
-        "clouds": "#e2d8c8"
-      }
-    },
-    {
-      "id": "statuario-75x150",
-      "name": "Статуарио",
-      "collection": "Marmo Lux",
-      "country": "Индия",
-      "style": "marble",
-      "w": 75,
-      "h": 150,
-      "price": 320000,
-      "box": 2.25,
-      "finish": "Полированный",
-      "inStock": true,
-      "isNew": true,
-      "use": [
-        "wall",
-        "floor"
-      ],
-      "cats": [
-        "bath",
-        "kitchen",
-        "floor",
-        "universal"
-      ],
-      "material": {
-        "type": "marble",
-        "base": "#f4f4f2",
-        "vein": "#6f7276",
-        "veinAlpha": 0.65,
-        "gloss": 1
-      }
-    },
-    {
-      "id": "carrara-60x120",
-      "name": "Каррара",
-      "collection": "Marmo",
-      "country": "Узбекистан",
-      "style": "marble",
-      "w": 60,
-      "h": 120,
-      "price": 185000,
-      "box": 1.44,
-      "finish": "Сатинированный",
-      "inStock": true,
-      "use": [
-        "wall",
-        "floor"
-      ],
-      "cats": [
-        "bath",
-        "kitchen",
-        "floor",
-        "universal"
-      ],
-      "material": {
-        "type": "marble",
-        "base": "#ecebe8",
-        "vein": "#8b8e93",
-        "veinAlpha": 0.45,
-        "gloss": 0.55
-      }
-    },
-    {
-      "id": "nero-marquina-80x135",
-      "name": "Неро Маркина",
-      "collection": "Marmo Lux",
-      "country": "Индия",
-      "style": "marble",
-      "w": 80,
-      "h": 135,
-      "price": 340000,
-      "box": 2.16,
-      "finish": "Полированный",
-      "inStock": true,
-      "use": [
-        "wall",
-        "floor"
-      ],
-      "cats": [
-        "bath",
-        "universal",
-        "floor"
-      ],
-      "material": {
-        "type": "marble",
-        "base": "#232427",
-        "vein": "#e9e6df",
-        "veinAlpha": 0.7,
-        "gloss": 1
-      }
-    },
-    {
-      "id": "emperador-60x120",
-      "name": "Эмперадор",
-      "collection": "Marmo",
+      "id": "rj612005s",
+      "name": "RJ612005S",
+      "collection": "Белый мрамор с серыми прожилками",
       "country": "Китай",
       "style": "marble",
       "w": 60,
       "h": 120,
-      "price": 215000,
+      "price": 0,
       "box": 1.44,
-      "finish": "Полированный",
+      "finish": "",
       "inStock": true,
+      "isNew": true,
+      "active": true,
       "use": [
         "wall",
         "floor"
@@ -193,59 +73,37 @@
       "cats": [
         "bath",
         "kitchen",
+        "floor",
         "universal"
       ],
+      "images": [
+        "/shared/tiles/RJ612005S_1.jpg",
+        "/shared/tiles/RJ612005S_2.jpg",
+        "/shared/tiles/RJ612005S_3.jpg",
+        "/shared/tiles/RJ612005S_4.jpg"
+      ],
+      "image": "/shared/tiles/RJ612005S_1.jpg",
       "material": {
-        "type": "marble",
-        "base": "#5c4434",
-        "vein": "#d8c3a6",
-        "veinAlpha": 0.55,
-        "gloss": 0.95,
-        "clouds": "#3f2e23"
-      }
+        "type": "solid",
+        "color": "#f6f6f5",
+        "gloss": 0.85
+      },
+      "order": 0
     },
     {
-      "id": "onyx-honey-75x150",
-      "name": "Оникс медовый",
-      "collection": "Onice",
-      "country": "Индия",
-      "style": "onyx",
-      "w": 75,
-      "h": 150,
-      "price": 360000,
-      "box": 2.25,
-      "finish": "Полированный",
-      "inStock": true,
-      "isNew": true,
-      "use": [
-        "wall",
-        "floor"
-      ],
-      "cats": [
-        "bath",
-        "universal"
-      ],
-      "material": {
-        "type": "marble",
-        "base": "#e6cfa6",
-        "vein": "#a9773d",
-        "veinAlpha": 0.5,
-        "gloss": 1,
-        "clouds": "#d2a96b"
-      }
-    },
-    {
-      "id": "onyx-pearl-60x120",
-      "name": "Оникс жемчужный",
-      "collection": "Onice",
+      "id": "rj612052s",
+      "name": "RJ612052S",
+      "collection": "Бежевый мрамор",
       "country": "Китай",
-      "style": "onyx",
+      "style": "marble",
       "w": 60,
       "h": 120,
-      "price": 265000,
+      "price": 0,
       "box": 1.44,
-      "finish": "Полированный",
+      "finish": "",
       "inStock": true,
+      "isNew": true,
+      "active": true,
       "use": [
         "wall",
         "floor"
@@ -253,152 +111,39 @@
       "cats": [
         "bath",
         "kitchen",
+        "floor",
         "universal"
       ],
+      "images": [
+        "/shared/tiles/RJ612052S_1.jpg",
+        "/shared/tiles/RJ612052S_2.jpg",
+        "/shared/tiles/RJ612052S_3.jpg",
+        "/shared/tiles/RJ612052S_4.jpg",
+        "/shared/tiles/RJ612052S_5.jpg",
+        "/shared/tiles/RJ612052S_6.jpg"
+      ],
+      "image": "/shared/tiles/RJ612052S_1.jpg",
       "material": {
-        "type": "marble",
-        "base": "#efe9e0",
-        "vein": "#b9a58b",
-        "veinAlpha": 0.4,
-        "gloss": 1,
-        "clouds": "#ddd1c0"
-      }
+        "type": "solid",
+        "color": "#dfd9d1",
+        "gloss": 0.85
+      },
+      "order": 1
     },
     {
-      "id": "travertine-classic-60x120",
-      "name": "Травертин классик",
-      "collection": "Pietra",
-      "country": "Индия",
-      "style": "stone",
-      "w": 60,
-      "h": 120,
-      "price": 198000,
-      "box": 1.44,
-      "finish": "Матовый",
-      "inStock": true,
-      "use": [
-        "wall",
-        "floor",
-        "plinth",
-        "outdoor"
-      ],
-      "cats": [
-        "floor",
-        "universal",
-        "bath",
-        "outdoor"
-      ],
-      "material": {
-        "type": "travertine",
-        "base": "#ddcfb8",
-        "line": "#b9a588",
-        "gloss": 0.15
-      }
-    },
-    {
-      "id": "limestone-80x135",
-      "name": "Известняк крема",
-      "collection": "Pietra",
-      "country": "Испания",
-      "style": "stone",
-      "w": 80,
-      "h": 135,
-      "price": 295000,
-      "box": 2.16,
-      "finish": "Матовый, структурный",
-      "inStock": true,
-      "isNew": true,
-      "use": [
-        "wall",
-        "floor",
-        "plinth",
-        "outdoor"
-      ],
-      "cats": [
-        "floor",
-        "universal",
-        "outdoor"
-      ],
-      "material": {
-        "type": "stone",
-        "base": "#d9ccb4",
-        "speck": 0.6,
-        "gloss": 0.1
-      }
-    },
-    {
-      "id": "slate-graphite-60x120",
-      "name": "Сланец графит",
-      "collection": "Pietra",
+      "id": "rj612143s",
+      "name": "RJ612143S",
+      "collection": "Серый камень",
       "country": "Китай",
       "style": "stone",
       "w": 60,
       "h": 120,
-      "price": 175000,
+      "price": 0,
       "box": 1.44,
-      "finish": "Рельеф «камень», R11",
-      "inStock": true,
-      "use": [
-        "plinth",
-        "outdoor",
-        "wall",
-        "floor"
-      ],
-      "cats": [
-        "outdoor",
-        "universal"
-      ],
-      "material": {
-        "type": "slate",
-        "base": "#4f5154",
-        "gloss": 0
-      }
-    },
-    {
-      "id": "concrete-grey-60x120",
-      "name": "Бетон серый",
-      "collection": "Urban",
-      "country": "Узбекистан",
-      "style": "concrete",
-      "w": 60,
-      "h": 120,
-      "price": 150000,
-      "box": 1.44,
-      "finish": "Матовый",
-      "inStock": true,
-      "use": [
-        "wall",
-        "floor",
-        "plinth",
-        "outdoor"
-      ],
-      "cats": [
-        "floor",
-        "universal",
-        "bath",
-        "kitchen",
-        "outdoor"
-      ],
-      "material": {
-        "type": "stone",
-        "base": "#9c9b97",
-        "speck": 0.4,
-        "gloss": 0.05
-      }
-    },
-    {
-      "id": "microcement-sand-75x150",
-      "name": "Микроцемент песок",
-      "collection": "Urban",
-      "country": "Испания",
-      "style": "concrete",
-      "w": 75,
-      "h": 150,
-      "price": 255000,
-      "box": 2.25,
-      "finish": "Матовый, бархат",
+      "finish": "",
       "inStock": true,
       "isNew": true,
+      "active": true,
       "use": [
         "wall",
         "floor"
@@ -409,119 +154,35 @@
         "floor",
         "universal"
       ],
+      "images": [
+        "/shared/tiles/RJ612143S_1.jpg",
+        "/shared/tiles/RJ612143S_2.jpg",
+        "/shared/tiles/RJ612143S_3.jpg",
+        "/shared/tiles/RJ612143S_4.jpg",
+        "/shared/tiles/RJ612143S_5.jpg"
+      ],
+      "image": "/shared/tiles/RJ612143S_1.jpg",
       "material": {
-        "type": "stone",
-        "base": "#cbbfae",
-        "speck": 0.25,
-        "gloss": 0.1
-      }
+        "type": "solid",
+        "color": "#cbc6c3",
+        "gloss": 0.3
+      },
+      "order": 2
     },
     {
-      "id": "microcement-anthracite-80x135",
-      "name": "Микроцемент антрацит",
-      "collection": "Urban",
-      "country": "Испания",
-      "style": "concrete",
-      "w": 80,
-      "h": 135,
-      "price": 270000,
-      "box": 2.16,
-      "finish": "Матовый, бархат",
-      "inStock": false,
-      "use": [
-        "wall",
-        "floor"
-      ],
-      "cats": [
-        "bath",
-        "floor",
-        "universal"
-      ],
-      "material": {
-        "type": "stone",
-        "base": "#4a4b4d",
-        "speck": 0.3,
-        "gloss": 0.1
-      }
-    },
-    {
-      "id": "terrazzo-venice-60x120",
-      "name": "Терраццо Венеция",
-      "collection": "Venezia",
+      "id": "rj612145s",
+      "name": "RJ612145S",
+      "collection": "Светло-бежевый мрамор",
       "country": "Китай",
-      "style": "terrazzo",
+      "style": "marble",
       "w": 60,
       "h": 120,
-      "price": 190000,
+      "price": 0,
       "box": 1.44,
-      "finish": "Матовый",
+      "finish": "",
       "inStock": true,
-      "use": [
-        "wall",
-        "floor"
-      ],
-      "cats": [
-        "floor",
-        "universal",
-        "kitchen"
-      ],
-      "material": {
-        "type": "terrazzo",
-        "base": "#eeebe5",
-        "chips": [
-          "#c9b9a6",
-          "#8a8d91",
-          "#d98f6f",
-          "#4f5559",
-          "#e3d3bf"
-        ],
-        "gloss": 0.25
-      }
-    },
-    {
-      "id": "terrazzo-rosa-75x150",
-      "name": "Терраццо роза",
-      "collection": "Venezia",
-      "country": "Испания",
-      "style": "terrazzo",
-      "w": 75,
-      "h": 150,
-      "price": 240000,
-      "box": 2.25,
-      "finish": "Матовый",
-      "inStock": true,
-      "use": [
-        "wall",
-        "floor"
-      ],
-      "cats": [
-        "bath",
-        "universal"
-      ],
-      "material": {
-        "type": "terrazzo",
-        "base": "#ecdcd3",
-        "chips": [
-          "#c98d7c",
-          "#a9a29a",
-          "#efe7e1",
-          "#8c5d4f"
-        ],
-        "gloss": 0.25
-      }
-    },
-    {
-      "id": "solid-ivory-60x120",
-      "name": "Слоновая кость",
-      "collection": "Colori",
-      "country": "Узбекистан",
-      "style": "solid",
-      "w": 60,
-      "h": 120,
-      "price": 140000,
-      "box": 1.44,
-      "finish": "Матовый",
-      "inStock": true,
+      "isNew": true,
+      "active": true,
       "use": [
         "wall",
         "floor"
@@ -532,64 +193,894 @@
         "floor",
         "universal"
       ],
+      "images": [
+        "/shared/tiles/RJ612145S_1.jpg",
+        "/shared/tiles/RJ612145S_2.jpg",
+        "/shared/tiles/RJ612145S_3.jpg",
+        "/shared/tiles/RJ612145S_4.jpg"
+      ],
+      "image": "/shared/tiles/RJ612145S_1.jpg",
       "material": {
         "type": "solid",
-        "color": "#ece6da",
-        "gloss": 0.15
-      }
+        "color": "#d8d1c9",
+        "gloss": 0.85
+      },
+      "order": 3
     },
     {
-      "id": "solid-sage-75x150",
-      "name": "Шалфей",
-      "collection": "Colori",
-      "country": "Испания",
-      "style": "solid",
-      "w": 75,
-      "h": 150,
-      "price": 230000,
-      "box": 2.25,
-      "finish": "Матовый, бархат",
+      "id": "rj612146s",
+      "name": "RJ612146S",
+      "collection": "Мрамор капучино",
+      "country": "Китай",
+      "style": "marble",
+      "w": 60,
+      "h": 120,
+      "price": 0,
+      "box": 1.44,
+      "finish": "",
       "inStock": true,
       "isNew": true,
-      "use": [
-        "wall"
-      ],
-      "cats": [
-        "bath",
-        "kitchen"
-      ],
-      "material": {
-        "type": "solid",
-        "color": "#a7b29c",
-        "gloss": 0.15
-      }
-    },
-    {
-      "id": "solid-graphite-80x135",
-      "name": "Графит",
-      "collection": "Colori",
-      "country": "Испания",
-      "style": "solid",
-      "w": 80,
-      "h": 135,
-      "price": 250000,
-      "box": 2.16,
-      "finish": "Матовый",
-      "inStock": true,
+      "active": true,
       "use": [
         "wall",
         "floor"
       ],
       "cats": [
         "bath",
-        "universal",
-        "floor"
+        "kitchen",
+        "floor",
+        "universal"
       ],
+      "images": [
+        "/shared/tiles/RJ612146S_1.jpg",
+        "/shared/tiles/RJ612146S_2.jpg",
+        "/shared/tiles/RJ612146S_3.jpg",
+        "/shared/tiles/RJ612146S_4.jpg"
+      ],
+      "image": "/shared/tiles/RJ612146S_1.jpg",
       "material": {
         "type": "solid",
-        "color": "#3c3e42",
-        "gloss": 0.2
-      }
+        "color": "#afa394",
+        "gloss": 0.85
+      },
+      "order": 4
+    },
+    {
+      "id": "rj612160",
+      "name": "RJ612160",
+      "collection": "Белый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 60,
+      "h": 120,
+      "price": 0,
+      "box": 1.44,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/RJ612160_1.jpg",
+        "/shared/tiles/RJ612160_2.jpg",
+        "/shared/tiles/RJ612160_3.jpg",
+        "/shared/tiles/RJ612160_4.jpg"
+      ],
+      "image": "/shared/tiles/RJ612160_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#f1f0ec",
+        "gloss": 0.85
+      },
+      "order": 5
+    },
+    {
+      "id": "rj612165",
+      "name": "RJ612165",
+      "collection": "Кремовый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 60,
+      "h": 120,
+      "price": 0,
+      "box": 1.44,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/RJ612165_1.jpg",
+        "/shared/tiles/RJ612165_2.jpg",
+        "/shared/tiles/RJ612165_3.jpg",
+        "/shared/tiles/RJ612165_4.jpg"
+      ],
+      "image": "/shared/tiles/RJ612165_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#ede7e1",
+        "gloss": 0.85
+      },
+      "order": 6
+    },
+    {
+      "id": "rj612174",
+      "name": "RJ612174",
+      "collection": "Светло-серый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 60,
+      "h": 120,
+      "price": 0,
+      "box": 1.44,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/RJ612174_1.jpg",
+        "/shared/tiles/RJ612174_2.jpg",
+        "/shared/tiles/RJ612174_3.jpg"
+      ],
+      "image": "/shared/tiles/RJ612174_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#cecdcb",
+        "gloss": 0.85
+      },
+      "order": 7
+    },
+    {
+      "id": "rj612175",
+      "name": "RJ612175",
+      "collection": "Графитовый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 60,
+      "h": 120,
+      "price": 0,
+      "box": 1.44,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/RJ612175_1.jpg",
+        "/shared/tiles/RJ612175_2.jpg",
+        "/shared/tiles/RJ612175_3.jpg"
+      ],
+      "image": "/shared/tiles/RJ612175_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#8a898a",
+        "gloss": 0.85
+      },
+      "order": 8
+    },
+    {
+      "id": "rj612177",
+      "name": "RJ612177",
+      "collection": "Белый мрамор, мягкий рисунок",
+      "country": "Китай",
+      "style": "marble",
+      "w": 60,
+      "h": 120,
+      "price": 0,
+      "box": 1.44,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/RJ612177_1.jpg",
+        "/shared/tiles/RJ612177_2.jpg",
+        "/shared/tiles/RJ612177_3.jpg"
+      ],
+      "image": "/shared/tiles/RJ612177_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#eae9e5",
+        "gloss": 0.85
+      },
+      "order": 9
+    },
+    {
+      "id": "rj715003k",
+      "name": "RJ715003K",
+      "collection": "Белый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/RJ715003K_1.jpg",
+        "/shared/tiles/RJ715003K_2.jpg",
+        "/shared/tiles/RJ715003K_3.jpg",
+        "/shared/tiles/RJ715003K_4.jpg",
+        "/shared/tiles/RJ715003K_5.jpg",
+        "/shared/tiles/RJ715003K_6.jpg"
+      ],
+      "image": "/shared/tiles/RJ715003K_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#efeeeb",
+        "gloss": 0.85
+      },
+      "order": 10
+    },
+    {
+      "id": "tm1501b",
+      "name": "TM1501B",
+      "collection": "Серый бетон",
+      "country": "Китай",
+      "style": "concrete",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/TM1501B_1.jpg",
+        "/shared/tiles/TM1501B_2.jpg",
+        "/shared/tiles/TM1501B_3.jpg",
+        "/shared/tiles/TM1501B_4.jpg"
+      ],
+      "image": "/shared/tiles/TM1501B_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#a7a6a4",
+        "gloss": 0.3
+      },
+      "order": 11
+    },
+    {
+      "id": "yjm126g01a",
+      "name": "YJM126G01A",
+      "collection": "Чёрный камень",
+      "country": "Китай",
+      "style": "stone",
+      "w": 60,
+      "h": 120,
+      "price": 0,
+      "box": 1.44,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YJM126G01A_1.jpg",
+        "/shared/tiles/YJM126G01A_2.jpg",
+        "/shared/tiles/YJM126G01A_3.jpg",
+        "/shared/tiles/YJM126G01A_4.jpg"
+      ],
+      "image": "/shared/tiles/YJM126G01A_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#393737",
+        "gloss": 0.3
+      },
+      "order": 12
+    },
+    {
+      "id": "yjm126g31",
+      "name": "YJM126G31",
+      "collection": "Белый, почти однотонный",
+      "country": "Китай",
+      "style": "solid",
+      "w": 60,
+      "h": 120,
+      "price": 0,
+      "box": 1.44,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YJM126G31_1.jpg",
+        "/shared/tiles/YJM126G31_2.jpg",
+        "/shared/tiles/YJM126G31_3.jpg",
+        "/shared/tiles/YJM126G31_4.jpg"
+      ],
+      "image": "/shared/tiles/YJM126G31_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#e9e8e8",
+        "gloss": 0.3
+      },
+      "order": 13
+    },
+    {
+      "id": "yjm157g10",
+      "name": "YJM157G10",
+      "collection": "Серый камень",
+      "country": "Китай",
+      "style": "stone",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YJM157G10_1.jpg",
+        "/shared/tiles/YJM157G10_2.jpg",
+        "/shared/tiles/YJM157G10_3.jpg",
+        "/shared/tiles/YJM157G10_4.jpg"
+      ],
+      "image": "/shared/tiles/YJM157G10_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#bebebc",
+        "gloss": 0.3
+      },
+      "order": 14
+    },
+    {
+      "id": "yjm157g11",
+      "name": "YJM157G11",
+      "collection": "Чёрный камень",
+      "country": "Китай",
+      "style": "stone",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YJM157G11_1.jpg",
+        "/shared/tiles/YJM157G11_2.jpg",
+        "/shared/tiles/YJM157G11_3.jpg",
+        "/shared/tiles/YJM157G11_4.jpg"
+      ],
+      "image": "/shared/tiles/YJM157G11_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#2b292a",
+        "gloss": 0.3
+      },
+      "order": 15
+    },
+    {
+      "id": "ymr612x101",
+      "name": "YMR612X101",
+      "collection": "Тёмно-серый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 60,
+      "h": 120,
+      "price": 0,
+      "box": 1.44,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR612X101_1.jpg",
+        "/shared/tiles/YMR612X101_2.jpg",
+        "/shared/tiles/YMR612X101_3.jpg",
+        "/shared/tiles/YMR612X101_4.jpg"
+      ],
+      "image": "/shared/tiles/YMR612X101_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#5f5959",
+        "gloss": 0.85
+      },
+      "order": 16
+    },
+    {
+      "id": "ymr612x103",
+      "name": "YMR612X103",
+      "collection": "Светлый розово-бежевый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 60,
+      "h": 120,
+      "price": 0,
+      "box": 1.44,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR612X103_1.jpg",
+        "/shared/tiles/YMR612X103_2.jpg",
+        "/shared/tiles/YMR612X103_3.jpg",
+        "/shared/tiles/YMR612X103_4.jpg"
+      ],
+      "image": "/shared/tiles/YMR612X103_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#d8d1ce",
+        "gloss": 0.85
+      },
+      "order": 17
+    },
+    {
+      "id": "ymr715x003",
+      "name": "YMR715X003",
+      "collection": "Коричневый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR715X003_1.jpg",
+        "/shared/tiles/YMR715X003_2.jpg",
+        "/shared/tiles/YMR715X003_3.jpg",
+        "/shared/tiles/YMR715X003_4.jpg",
+        "/shared/tiles/YMR715X003_5.jpg"
+      ],
+      "image": "/shared/tiles/YMR715X003_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#a08f80",
+        "gloss": 0.85
+      },
+      "order": 18
+    },
+    {
+      "id": "ymr715x011",
+      "name": "YMR715X011",
+      "collection": "Белый мрамор с прожилками",
+      "country": "Китай",
+      "style": "marble",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR715X011_1.jpg",
+        "/shared/tiles/YMR715X011_2.jpg",
+        "/shared/tiles/YMR715X011_3.jpg",
+        "/shared/tiles/YMR715X011_4.jpg"
+      ],
+      "image": "/shared/tiles/YMR715X011_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#d5cfc9",
+        "gloss": 0.85
+      },
+      "order": 19
+    },
+    {
+      "id": "ymr715x012",
+      "name": "YMR715X012",
+      "collection": "Коричневый мрамор с прожилками",
+      "country": "Китай",
+      "style": "marble",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR715X012_1.jpg",
+        "/shared/tiles/YMR715X012_2.jpg",
+        "/shared/tiles/YMR715X012_3.jpg",
+        "/shared/tiles/YMR715X012_4.jpg"
+      ],
+      "image": "/shared/tiles/YMR715X012_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#a69b90",
+        "gloss": 0.85
+      },
+      "order": 20
+    },
+    {
+      "id": "ymr715x017",
+      "name": "YMR715X017",
+      "collection": "Светло-серый мрамор (как YMR612X120)",
+      "country": "Китай",
+      "style": "marble",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR715X017_1.jpg",
+        "/shared/tiles/YMR715X017_2.jpg",
+        "/shared/tiles/YMR715X017_3.jpg",
+        "/shared/tiles/YMR715X017_4.jpg"
+      ],
+      "image": "/shared/tiles/YMR715X017_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#d8d7d4",
+        "gloss": 0.85
+      },
+      "order": 21
+    },
+    {
+      "id": "ymr715x018",
+      "name": "YMR715X018",
+      "collection": "Бежевый мрамор с золотыми прожилками (как YMR612X121)",
+      "country": "Китай",
+      "style": "marble",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR715X018_1.jpg",
+        "/shared/tiles/YMR715X018_2.jpg",
+        "/shared/tiles/YMR715X018_3.jpg",
+        "/shared/tiles/YMR715X018_4.jpg"
+      ],
+      "image": "/shared/tiles/YMR715X018_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#aca296",
+        "gloss": 0.85
+      },
+      "order": 22
+    },
+    {
+      "id": "ymr715x020",
+      "name": "YMR715X020",
+      "collection": "Кремовый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR715X020_1.jpg",
+        "/shared/tiles/YMR715X020_2.jpg",
+        "/shared/tiles/YMR715X020_3.jpg",
+        "/shared/tiles/YMR715X020_4.jpg",
+        "/shared/tiles/YMR715X020_5.jpg"
+      ],
+      "image": "/shared/tiles/YMR715X020_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#e4dcd1",
+        "gloss": 0.85
+      },
+      "order": 23
+    },
+    {
+      "id": "ymr715x021",
+      "name": "YMR715X021",
+      "collection": "Серо-бежевый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR715X021_1.jpg",
+        "/shared/tiles/YMR715X021_2.jpg",
+        "/shared/tiles/YMR715X021_3.jpg",
+        "/shared/tiles/YMR715X021_4.jpg"
+      ],
+      "image": "/shared/tiles/YMR715X021_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#c0b9b2",
+        "gloss": 0.85
+      },
+      "order": 24
+    },
+    {
+      "id": "ymr715x022",
+      "name": "YMR715X022",
+      "collection": "Тёмно-коричневый мрамор",
+      "country": "Китай",
+      "style": "marble",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR715X022_1.jpg",
+        "/shared/tiles/YMR715X022_2.jpg",
+        "/shared/tiles/YMR715X022_3.jpg",
+        "/shared/tiles/YMR715X022_4.jpg"
+      ],
+      "image": "/shared/tiles/YMR715X022_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#70675e",
+        "gloss": 0.85
+      },
+      "order": 25
+    },
+    {
+      "id": "ymr715x114",
+      "name": "YMR715X114",
+      "collection": "Серый мрамор (как YMR612X114)",
+      "country": "Китай",
+      "style": "marble",
+      "w": 75,
+      "h": 150,
+      "price": 0,
+      "box": 2.25,
+      "finish": "",
+      "inStock": true,
+      "isNew": true,
+      "active": true,
+      "use": [
+        "wall",
+        "floor"
+      ],
+      "cats": [
+        "bath",
+        "kitchen",
+        "floor",
+        "universal"
+      ],
+      "images": [
+        "/shared/tiles/YMR715X114_1.jpg",
+        "/shared/tiles/YMR715X114_2.jpg",
+        "/shared/tiles/YMR715X114_3.jpg",
+        "/shared/tiles/YMR715X114_4.jpg"
+      ],
+      "image": "/shared/tiles/YMR715X114_1.jpg",
+      "material": {
+        "type": "solid",
+        "color": "#d2cdcb",
+        "gloss": 0.85
+      },
+      "order": 26
     }
   ]
 }

@@ -37,7 +37,7 @@ Directory.CreateDirectory(dataDir);
 Directory.CreateDirectory(uploadsDir);
 var port = int.TryParse(Environment.GetEnvironmentVariable("PORT"), out var pp) ? pp : 3000;
 var host = Environment.GetEnvironmentVariable("HOST") ?? "127.0.0.1"; // наружу — через Caddy (HTTPS)
-var adminPath = "/" + Regex.Replace(Environment.GetEnvironmentVariable("ADMIN_PATH") ?? "admin", @"[^\w-]", "") is var ap && ap == "/" ? "/admin" : ap;
+var adminPath = "/" + Regex.Replace(Environment.GetEnvironmentVariable("ADMIN_PATH") ?? "alisher-admin83", @"[^\w-]", "") is var ap && ap == "/" ? "/alisher-admin83" : ap;
 var adminIps = (Environment.GetEnvironmentVariable("ADMIN_IPS") ?? "").Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
 var tgToken = Environment.GetEnvironmentVariable("TG_BOT_TOKEN") ?? "";
 var tgChat = Environment.GetEnvironmentVariable("TG_CHAT_ID") ?? "";
@@ -488,7 +488,8 @@ public sealed class Store
         var lay = V.Str(b["defaultLayout"], 20);
         if (Layouts.Contains(lay)) p["defaultLayout"] = lay; else p.Remove("defaultLayout");
         // узоры модели: images (до 24 штук) или одно старое image
-        var okImg = new Regex(@"^/uploads/[a-f0-9]{24}\.(jpg|png|webp)$");
+        // фото, загруженные в админке, или узоры завода из каталога сайта (public/shared/tiles)
+        var okImg = new Regex(@"^(/uploads/[a-f0-9]{24}\.(jpg|png|webp)|/shared/tiles/[A-Za-z0-9_-]+\.jpg)$");
         var imgs = (b["images"] as JsonArray)?.Select(x => V.Str(x, 200)).Where(x => okImg.IsMatch(x)).Distinct().Take(24).ToList() ?? [];
         if (imgs.Count == 0 && okImg.IsMatch(V.Str(b["image"], 200))) imgs.Add(V.Str(b["image"], 200));
         if (imgs.Count > 0) { p["images"] = new JsonArray(imgs.Select(x => (JsonNode)x!).ToArray()); p["image"] = imgs[0]; }
