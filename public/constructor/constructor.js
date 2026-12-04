@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const K = window.K;
-  const { S, CAT, T, byId, $, $$, fmt, money, usd, esc, r2, toast, copy, plural, sizeKey, sizeTitle, USE, STYLES, SIZES, cardHTML, fillGrid, paintLazy, newList } = K;
+  const { S, CAT, T, byId, $, $$, fmt, money, usd, esc, r2, toast, copy, plural, sizeKey, sizeTitle, USE, STYLES, SIZES, cardHTML, fillGrid, paintLazy, newList, searchTiles, tileScore } = K;
   const PL = window.Plan;
   let heroIO = null;
   const PPM = 384; // пикселей на метр в текстурах (крупный формат — нужна детализация)
@@ -29,7 +29,7 @@
   // ---------------- помещения ----------------
   const ROOMS = {
     bath: {
-      title: 'Ванная', icon: '🛁', plan: true,
+      title: 'Ванная', icon: 'bath', plan: true,
       surfaces: [
         { key: 'wall', label: 'Стены', use: 'wall' },
         { key: 'wallLow', label: 'Низ стен (другая плитка)', use: 'wall', optional: true, height: [0.6, 1.6] },
@@ -38,7 +38,7 @@
       ]
     },
     wc: {
-      title: 'Туалет', icon: '🚽', plan: true,
+      title: 'Туалет', icon: 'toilet', plan: true,
       surfaces: [
         { key: 'wall', label: 'Стены', use: 'wall' },
         { key: 'wallLow', label: 'Низ стен (другая плитка)', use: 'wall', optional: true, height: [0.6, 1.6] },
@@ -47,7 +47,7 @@
       ]
     },
     kitchen: {
-      title: 'Кухня', icon: '🍳', plan: true, paint: PAINTS, windows: true,
+      title: 'Кухня', icon: 'kitchen', plan: true, paint: PAINTS, windows: true,
       surfaces: [
         { key: 'apron', label: 'Фартук', use: 'wall' },
         { key: 'walls', label: 'Стены целиком плиткой', use: 'wall', optional: true },
@@ -55,14 +55,14 @@
       ]
     },
     living: {
-      title: 'Комната / прихожая', icon: '🛋', plan: true, paint: PAINTS, windows: true,
+      title: 'Комната / прихожая', icon: 'living', plan: true, paint: PAINTS, windows: true,
       surfaces: [
         { key: 'floor', label: 'Пол', use: 'floor', isFloor: true },
         { key: 'accent', label: 'Акцентная стена', use: 'wall', optional: true }
       ]
     },
     plinth: {
-      title: 'Цоколь и двор', icon: '🏡', paint: FACADES,
+      title: 'Цоколь и двор', icon: 'house', paint: FACADES,
       dims: { HW: ['Длина дома, м', 4, 30], HD: ['Ширина дома, м', 4, 30], Y: ['Двор, м²', 5, 500] },
       surfaces: [
         { key: 'plinth', label: 'Цоколь', use: 'plinth', height: [0.3, 1.2] },
@@ -183,13 +183,22 @@
     return { poly, edges, main, door, wallLen };
   }
   const TILED = { bath: 1, wc: 1 };
-  // плитка конкретной стены: своя (режим «каждая стена отдельно») или общая
-  function wallSurf(rs, e) {
-    const id = rs.perWall && rs.perWall.enabled && rs.perWall.map && rs.perWall.map[e.i];
-    if (id === '__floor') return Object.assign({}, rs.wall, { tile: rs.floor.tile, rotate: false });
-    return id && byId(id) ? Object.assign({}, rs.wall, { tile: id, rotate: false }) : rs.wall;
+  // Основная плитка стен комнаты: ванная и туалет — «Стены», кухня — «Стены целиком плиткой»,
+  // комната — нет (покраска)
+  function baseWalls(rs, kind) {
+    if (TILED[kind]) return rs.wall;
+    if (kind === 'kitchen' && rs.walls && rs.walls.enabled) return rs.walls;
+    return null;
   }
-  let tileQuery = '';
+  // Плитка конкретной стены: своя («Каждая стена отдельно»), как пол или основная. null — покраска
+  function wallTile(rs, e, kind) {
+    const id = rs.perWall && rs.perWall.map && rs.perWall.map[e.i];
+    const base = baseWalls(rs, kind);
+    const own = tile => Object.assign({}, base || { layout: 'straight' }, { tile, rotate: false, ox: 0, oy: 0, enabled: true });
+    if (id === '__floor') return own(rs.floor.tile);
+    if (id && byId(id)) return own(id);
+    return base;
+  }
   // какая стена акцентная: выбранная в панели или главная (самая длинная)
   function accentEdge(rs, g) {
     const e = g.edges[rs.accentWall];
@@ -267,19 +276,19 @@
       const set = surfaceSet(e.len, H);
       const full = (from, to) => ({ x: 0, y: H - to, w: e.len, h: to - from });
       if (TILED[kind]) {
-        paintTiles(set, full(0, H), tileOpts(rs, wallSurf(rs, e), 'bottom'));
+        paintTiles(set, full(0, H), tileOpts(rs, wallTile(rs, e, kind), 'bottom'));
         if (rs.wallLow.enabled) paintTiles(set, full(0, rs.wallLow.height), tileOpts(rs, rs.wallLow, 'bottom'));
         if (rs.accent && rs.accent.enabled && e === accentEdge(rs, g)) paintTiles(set, full(0, H), tileOpts(rs, rs.accent, 'bottom'));
       } else if (kind === 'kitchen') {
-        const wallsOn = rs.walls && rs.walls.enabled;
-        if (wallsOn) paintTiles(set, full(0, H), tileOpts(rs, rs.walls, 'bottom'));
+        const wt = wallTile(rs, e, kind);
+        if (wt) paintTiles(set, full(0, H), tileOpts(rs, wt, 'bottom'));
         else paintPaint(set, rs.paint, e.i + 3);
         if (e === g.main) paintTiles(set, { x: 0.03, y: H - 1.5, w: e.len - 0.06, h: 0.62 }, tileOpts(rs, rs.apron, 'bottom'));
-        if (!wallsOn) skirting(set);
+        if (!wt) skirting(set);
       } else {
-        if (e === accentEdge(rs, g) && rs.accent.enabled) paintTiles(set, full(0, H), tileOpts(rs, rs.accent, 'bottom'));
-        else paintPaint(set, rs.paint, e.i + 3);
-        skirting(set);
+        const wt = e === accentEdge(rs, g) && rs.accent.enabled ? rs.accent : wallTile(rs, e, kind);
+        if (wt) paintTiles(set, full(0, H), tileOpts(rs, wt, 'bottom'));
+        else { paintPaint(set, rs.paint, e.i + 3); skirting(set); }
       }
       ao(set, { ao: 0.12, edge: 0.05, top: true, bottom: true, light: 0.04 });
       return set;
@@ -336,7 +345,7 @@
 
   function renderTabs() {
     $('#roomTabs').innerHTML = Object.entries(ROOMS).filter(([k]) => k !== 'plinth' || CAT.some(t => t.use.includes('plinth') || t.use.includes('outdoor'))).map(([k, r]) =>
-      `<button class="tab${state.room === k ? ' active' : ''}" data-room="${k}" role="tab" aria-selected="${state.room === k}"><span aria-hidden="true">${r.icon}</span> ${r.title}</button>`).join('');
+      `<button class="tab${state.room === k ? ' active' : ''}" data-room="${k}" role="tab" aria-selected="${state.room === k}">${K.icon(r.icon)}${r.title}</button>`).join('');
   }
 
   function layoutsFor(tile) {
@@ -369,21 +378,21 @@
       h += `</div></section>`;
     }
 
-    h += `<section class="p-sec"><input type="search" class="tile-search" id="tileSearch" placeholder="Поиск плитки: название или размер, например 75x150" value="${esc(tileQuery)}" aria-label="Поиск плитки"></section>`;
     for (const sd of def.surfaces) {
       const sf = rs[sd.key], tile = byId(sf.tile);
       const tiles = CAT.filter(t => t.use.includes(sd.use));
       h += `<section class="p-sec${sf.enabled === false ? ' off' : ''}" data-surf="${sd.key}">
         <div class="p-head"><h4>${sd.label}</h4>${sd.optional ? `<label class="switch"><input type="checkbox" data-toggle="${sd.key}" ${sf.enabled !== false ? 'checked' : ''} aria-label="${sd.label}"><span></span></label>` : ''}</div>
         <div class="p-body">
+        ${pickerHTML('surf:' + sd.key, sd.use)}
         <div class="tile-strip" role="listbox" aria-label="${sd.label}">${tiles.map(t =>
           `<button class="sw${t.id === sf.tile ? ' sel' : ''}" data-pick="${sd.key}" data-id="${t.id}" data-q="${esc((t.name + ' ' + t.w + 'x' + t.h + ' ' + t.h + 'x' + t.w).toLowerCase())}" title="${t.name} ${t.w}×${t.h}" role="option" aria-selected="${t.id === sf.tile}"><canvas data-swatch="${t.id}" width="112" height="112"></canvas></button>`).join('')}</div>
         <div class="sel-info"><b>${tile.name}</b> · ${tile.w}×${tile.h} см · ${tile.price ? money(tile.price) + '/м²' : 'цена по запросу'}${tile.inStock ? '' : ' · <span class="warn">под заказ</span>'}</div>
         <div class="row">
           ${`<select data-layout="${sd.key}" aria-label="Раскладка">${layoutsFor(tile).map(l => `<option value="${l}"${l === sf.layout ? ' selected' : ''}>${LAYOUTS[l]}</option>`).join('')}</select>`}
-          ${tile.w !== tile.h && sf.layout !== 'herringbone' ? `<button class="chip${sf.rotate ? ' on' : ''}" data-rotate="${sd.key}">⟲ Повернуть 90°</button>` : ''}
-          ${def.plan ? `<button class="chip" data-all="${sd.key}" title="Поставить эту плитку на стены, пол и фартук">⇄ На всё</button>` : ''}
-          ${sd.isFloor ? `<button class="chip" data-optimize="${sd.key}" title="Сдвинуть раскладку так, чтобы было меньше подрезки">✂ Меньше подрезки</button>` : ''}
+          ${tile.w !== tile.h && sf.layout !== 'herringbone' ? `<button class="chip${sf.rotate ? ' on' : ''}" data-rotate="${sd.key}">${K.icon('rotate')}Повернуть 90°</button>` : ''}
+          ${def.plan ? `<button class="chip" data-all="${sd.key}" title="Поставить эту плитку на стены, пол и фартук">${K.icon('swap')}На всё</button>` : ''}
+          ${sd.isFloor ? `<button class="chip" data-optimize="${sd.key}" title="Сдвинуть раскладку так, чтобы было меньше подрезки">${K.icon('scissors')}Меньше подрезки</button>` : ''}
         </div>
         ${sd.isFloor ? `<label class="check"><input type="checkbox" data-showtiles ${rs.showTiles ? 'checked' : ''}> Показать раскладку на плане</label>` : ''}
         ${sd.key === 'accent' && def.plan ? `<label class="range"><span>Какая стена</span><select data-accentwall>${roomGeo(rs).edges.filter(e => e.kind !== 'open').map(e => `<option value="${e.i}"${e === accentEdge(rs, roomGeo(rs)) ? ' selected' : ''}>Стена ${e.i + 1} — ${e.len.toFixed(2)} м${e === roomGeo(rs).main ? ' (самая длинная)' : ''}</option>`).join('')}</select></label>` : ''}
@@ -391,13 +400,22 @@
         </div></section>`;
     }
 
-    if (TILED[kind]) {
-      const pw = rs.perWall || { enabled: false, map: {} };
-      const wt = CAT.filter(t => t.use.includes('wall'));
-      h += `<section class="p-sec${pw.enabled ? '' : ' off'}"><div class="p-head"><h4>Каждая стена отдельно</h4><label class="switch"><input type="checkbox" data-perwall ${pw.enabled ? 'checked' : ''} aria-label="Каждая стена отдельно"><span></span></label></div>
-        <div class="p-body pw-list">${roomGeo(rs).edges.filter(e => e.kind !== 'open').map(e => `<label><span>Стена ${e.i + 1} — ${e.len.toFixed(2)} м</span><select data-pwall="${e.i}">
-          <option value="">Как основные стены</option><option value="__floor"${pw.map[e.i] === '__floor' ? ' selected' : ''}>Как пол (${esc(byId(rs.floor.tile).name)})</option>${wt.map(t => `<option value="${esc(t.id)}"${pw.map[e.i] === t.id ? ' selected' : ''}>${esc(t.name)} ${sizeTitle(t)}</option>`).join('')}</select></label>`).join('')}
-        <p class="note">Номера стен видны на плане: стена 1 начинается с левого верхнего угла и идёт по часовой стрелке.</p></div></section>`;
+    if (def.plan) {
+      // каждая стена отдельно — во всех комнатах
+      const g = roomGeo(rs), map = (rs.perWall && rs.perWall.map) || {};
+      const accE = rs.accent && rs.accent.enabled ? accentEdge(rs, g) : null;
+      h += `<section class="p-sec"><h4>Каждая стена отдельно</h4>
+        <p class="note">Номер стены виден на плане выше. Начните вводить код или размер, например 75, и выберите плитку из подсказок</p>
+        <div class="walls-list">${g.edges.filter(e => e.kind !== 'open').map(e => {
+          const own = map[e.i], sf = e === accE ? rs.accent : wallTile(rs, e, kind), t = sf && byId(sf.tile);
+          const how = e === accE ? 'акцентная' : own === '__floor' ? 'как пол' : own ? 'своя' : sf ? 'как основные' : 'покраска';
+          return `<div class="wall-row">
+            <div class="wr-head">${t ? thumbHTML(t, 'wr-thumb') : '<span class="wr-thumb wr-paint" style="background:' + esc(rs.paint || '#e6e1d8') + '"></span>'}
+              <span class="wr-title">Стена ${e.i + 1}<small>${e.len.toFixed(2)} м${e === g.door ? ' · дверь' : ''}</small></span>
+              <span class="wr-cur">${t ? `<span class="code">${esc(t.name)} · ${sizeTitle(t)}</span>` : ''}<small>${how}</small></span>
+              ${own ? `<button class="wr-reset" data-wallreset="${e.i}" aria-label="Сбросить стену ${e.i + 1}">Сбросить</button>` : ''}</div>
+            ${e === accE ? '' : pickerHTML('wall:' + e.i, 'wall', true)}</div>`;
+        }).join('')}</div></section>`;
     }
     h += `<section class="p-sec"><h4>Затирка (швы)</h4><div class="colors">${GROUTS.map(([c, n]) =>
       `<button class="dot${rs.grout === c ? ' sel' : ''}" style="--c:${c}" data-grout="${c}" title="${n}" aria-label="Затирка: ${n}"></button>`).join('')}</div>
@@ -425,8 +443,74 @@
     }
     refreshPlan();
     renderEstimate();
-    applySearch();
   }
+  // ---- поиск плитки с подсказками (код или размер) ----
+  function thumbHTML(t, cls) {
+    const f = T.faces(t);
+    return f.length ? `<img class="${cls}" src="${esc(f[0])}" alt="" loading="lazy">` : `<canvas class="${cls}" data-pkswatch="${esc(t.id)}" width="64" height="64"></canvas>`;
+  }
+  function pickerHTML(target, use, isWall) {
+    return `<div class="picker" data-target="${target}" data-use="${use}"${isWall ? ' data-wall="1"' : ''}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="pk-input" type="search" placeholder="${isWall ? 'Плитка для этой стены: код или размер' : 'Код или размер, например 75'}" autocomplete="off" aria-label="Найти плитку" aria-expanded="false">
+      <ul class="pk-list" role="listbox" hidden></ul></div>`;
+  }
+  function renderPick(pk) {
+    const kind = state.room, rs = state[kind], input = pk.querySelector('.pk-input'), list = pk.querySelector('.pk-list');
+    const q = input.value, pool = CAT.filter(t => t.use.includes(pk.dataset.use));
+    const found = searchTiles(q, pool);
+    let h = '';
+    if (pk.dataset.wall && !q.trim()) {
+      const base = baseWalls(rs, kind), fl = byId(rs.floor.tile);
+      h += `<li role="option" data-val="">${base ? thumbHTML(byId(base.tile), 'pk-thumb') : '<span class="pk-thumb wr-paint" style="background:' + esc(rs.paint || '#e6e1d8') + '"></span>'}<span><b>${base ? 'Как основные стены' : 'Без плитки (покраска)'}</b><small>${base ? esc(byId(base.tile).name) : 'цвет стен ниже'}</small></span></li>`;
+      h += `<li role="option" data-val="__floor">${thumbHTML(fl, 'pk-thumb')}<span><b>Как пол</b><small>${esc(fl.name)} · ${sizeTitle(fl)}</small></span></li>`;
+    }
+    h += found.slice(0, q.trim() ? 12 : 30).map(t => `<li role="option" data-val="${esc(t.id)}">${thumbHTML(t, 'pk-thumb')}<span><b>${esc(t.name)} <i>${sizeTitle(t)}</i></b><small>${esc(t.collection || '')}</small></span><em>${t.price ? money(t.price) : 'по запросу'}</em></li>`).join('');
+    if (!found.length) h += `<li class="pk-empty">Ничего не найдено. Попробуйте размер: 60, 75, 120 или 150</li>`;
+    list.innerHTML = h; list.hidden = false; input.setAttribute('aria-expanded', 'true'); pk._act = -1;
+    $$('canvas[data-pkswatch]', list).forEach(cv => cv.getContext('2d').drawImage(T.swatch(byId(cv.dataset.pkswatch), 64, 64, { across: 1.2 }), 0, 0));
+    // полоска миниатюр этой поверхности тоже фильтруется
+    const sec = pk.closest('.p-sec');
+    if (!pk.dataset.wall && sec) $$('.sw[data-id]', sec).forEach(b => { b.hidden = !!q.trim() && !b.classList.contains('sel') && !tileScore(byId(b.dataset.id), q); });
+  }
+  function closePick(pk) {
+    const list = pk.querySelector('.pk-list'); list.hidden = true;
+    pk.querySelector('.pk-input').setAttribute('aria-expanded', 'false');
+  }
+  function choosePick(pk, val) {
+    const rs = state[state.room], [kindT, key] = pk.dataset.target.split(':');
+    if (kindT === 'surf') {
+      const sf = rs[key], t = byId(val); if (!t) return;
+      sf.tile = t.id; sf.enabled = true; sf.rotate = false; sf.ox = sf.oy = 0;
+      if (!layoutsFor(t).includes(sf.layout)) sf.layout = 'straight';
+      toast(`«${t.name}» — ${ROOMS[state.room].surfaces.find(x => x.key === key).label.toLowerCase()}`);
+    } else {
+      rs.perWall = rs.perWall || {}; rs.perWall.map = rs.perWall.map || {};
+      if (val) rs.perWall.map[key] = val; else delete rs.perWall.map[key];
+      const t = byId(val === '__floor' ? rs.floor.tile : val);
+      toast(`Стена ${+key + 1}: ${val === '__floor' ? 'как пол' : t ? t.name : 'как основные'}`);
+    }
+    changed(true);
+  }
+  panel.addEventListener('focusin', e => { const pk = e.target.closest('.picker'); if (pk && e.target.classList.contains('pk-input')) renderPick(pk); });
+  panel.addEventListener('focusout', e => { const pk = e.target.closest('.picker'); if (pk) setTimeout(() => { if (!pk.contains(document.activeElement)) closePick(pk); }, 120); });
+  panel.addEventListener('mousedown', e => {
+    const li = e.target.closest('.pk-list li[data-val]'); if (!li) return;
+    e.preventDefault(); choosePick(li.closest('.picker'), li.dataset.val);
+  });
+  panel.addEventListener('keydown', e => {
+    const pk = e.target.closest('.picker'); if (!pk || !e.target.classList.contains('pk-input')) return;
+    const items = $$('.pk-list li[data-val]', pk);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (!items.length) return;
+      pk._act = ((pk._act == null ? -1 : pk._act) + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      items.forEach((li, i) => li.classList.toggle('act', i === pk._act));
+      items[pk._act].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault(); const li = items[pk._act >= 0 ? pk._act : 0]; if (li) choosePick(pk, li.dataset.val);
+    } else if (e.key === 'Escape') { closePick(pk); e.target.blur(); }
+  });
+
   function syncDims() {
     const rs = state[state.room];
     $$('[data-dim]', panel).forEach(i => { if (document.activeElement !== i) i.value = rs[i.dataset.dim]; });
@@ -465,9 +549,10 @@
         if (!t.use.includes(sd.use) || (sd.optional && sd.key !== 'walls')) continue;
         Object.assign(rs[sd.key], { tile: t.id, enabled: true, rotate: false, ox: 0, oy: 0 });
       }
-      if (rs.perWall) rs.perWall.enabled = false;
+      if (rs.perWall) rs.perWall.map = {};
       toast(`«${t.name}» — на всех поверхностях`);
     }
+    else if (b.dataset.wallreset != null) { if (rs.perWall && rs.perWall.map) delete rs.perWall.map[b.dataset.wallreset]; }
     else if (b.dataset.grout) rs.grout = b.dataset.grout;
     else if (b.dataset.paint) rs.paint = b.dataset.paint;
     else if (b.dataset.shape) {
@@ -486,13 +571,9 @@
     else return;
     changed(true);
   });
-  function applySearch() {
-    const q = tileQuery.trim().toLowerCase().replace('×', 'x').replace(/\s+/g, ' ');
-    $$('.sw[data-q]', panel).forEach(b => { b.hidden = !!q && !b.classList.contains('sel') && !q.split(' ').every(w => b.dataset.q.includes(w)); });
-  }
   panel.addEventListener('input', e => {
     const el = e.target, rs = state[state.room];
-    if (el.id === 'tileSearch') { tileQuery = el.value; applySearch(); return; }
+    if (el.classList.contains('pk-input')) { renderPick(el.closest('.picker')); return; }
     if (el.dataset.height) { rs[el.dataset.height].height = +el.value; el.previousElementSibling.querySelector('b').textContent = (+el.value).toFixed(2) + ' м'; changed(false); }
     else if ('groutmm' in el.dataset) { rs.groutMm = +el.value; el.previousElementSibling.querySelector('b').textContent = el.value + ' мм'; changed(false); }
   });
@@ -502,8 +583,6 @@
     else if (el.dataset.toggle) { rs[el.dataset.toggle].enabled = el.checked; changed(true); }
     else if ('showtiles' in el.dataset) { rs.showTiles = el.checked; changed(false); }
     else if ('accentwall' in el.dataset) { rs.accentWall = +el.value; changed(false); }
-    else if ('perwall' in el.dataset) { rs.perWall = rs.perWall || { map: {} }; rs.perWall.enabled = el.checked; changed(true); }
-    else if (el.dataset.pwall != null) { rs.perWall = rs.perWall || { enabled: true, map: {} }; rs.perWall.map = rs.perWall.map || {}; if (el.value) rs.perWall.map[el.dataset.pwall] = el.value; else delete rs.perWall.map[el.dataset.pwall]; changed(false); }
     else if (el.dataset.dim) {
       const k = el.dataset.dim;
       let v = parseFloat(String(el.value).replace(',', '.'));
@@ -555,36 +634,29 @@
       const boxes = Math.ceil(need / pcs);
       out.push({ name: 'Пол', tile: t, layout: rs.floor.layout, area: PL.area(rs.poly), boxes, m2: boxes * t.box, sum: boxes * t.box * t.price,
         note: `${c.full} целых + ${c.cutTiles} на подрезку, +3% на бой`, pcs, pieces: boxes * pcs });
-      if (TILED[kind]) {
-        // по каждой стене: вычитаем дверь и нижнюю зону, группируем по плитке
-        const accE = rs.accent && rs.accent.enabled ? accentEdge(rs, g) : null;
-        const groups = new Map(); let low = 0, accArea = 0;
-        for (const e of g.edges) {
-          if (e.kind === 'open') continue;
-          if (e === accE) { accArea += e.len * H; continue; }
-          const dw = e === g.door ? DOOR_W : 0;
-          const a = e.len * H - dw * DOOR_H;
-          const l = rs.wallLow.enabled ? (e.len - dw) * rs.wallLow.height : 0;
-          low += l;
-          const sf = wallSurf(rs, e), gr = groups.get(sf.tile) || { sf, area: 0, walls: [] };
-          gr.area += a - l; gr.walls.push(e.i + 1); groups.set(sf.tile, gr);
-        }
-        for (const gr of groups.values()) byArea(groups.size > 1 ? `${gr.walls.length > 1 ? 'Стены' : 'Стена'} ${gr.walls.join(', ')}` : 'Стены', gr.sf, Math.max(0, gr.area));
-        if (low) byArea('Низ стен', rs.wallLow, low);
-        if (accArea) byArea('Акцентная стена', rs.accent, accArea);
-        void P; void doors;
-      } else if (kind === 'kitchen') {
-        const apronArea = (g.main.len - 0.06) * 0.62;
-        byArea('Фартук', rs.apron, apronArea);
-        if (rs.walls && rs.walls.enabled) {
-          let wa = 0;
-          for (const e of g.edges) if (e.kind !== 'open') wa += e.len * H - (e === g.door ? DOOR_W * DOOR_H : 0) - (e === g.main ? apronArea : 0);
-          wa -= windowsFor(kind, g).length * 1.4 * 1.5;
-          byArea('Стены', rs.walls, Math.max(0, wa));
-        }
-      } else if (rs.accent.enabled) {
-        byArea('Акцентная стена', rs.accent, accentEdge(rs, g).len * H);
+      // стены: каждая по отдельности, минус дверь, окно, фартук и нижняя зона; одинаковая плитка — в одну строку
+      const accE = rs.accent && rs.accent.enabled ? accentEdge(rs, g) : null;
+      const apronArea = kind === 'kitchen' ? (g.main.len - 0.06) * 0.62 : 0;
+      const wins = windowsFor(kind, g);
+      const groups = new Map(); let low = 0, accArea = 0, tiled = 0;
+      const solid = g.edges.filter(e => e.kind !== 'open');
+      if (kind === 'kitchen') byArea('Фартук', rs.apron, apronArea);
+      for (const e of solid) {
+        if (e === accE) { accArea += e.len * H; continue; }
+        const sf = wallTile(rs, e, kind); if (!sf) continue;
+        tiled++;
+        const dw = e === g.door ? DOOR_W : 0;
+        const a = e.len * H - dw * DOOR_H - (e === g.main ? apronArea : 0) - (wins.includes(e) ? 1.4 * 1.5 : 0);
+        const l = TILED[kind] && rs.wallLow.enabled ? (e.len - dw) * rs.wallLow.height : 0;
+        low += l;
+        const gr = groups.get(sf.tile) || { sf, area: 0, walls: [] };
+        gr.area += a - l; gr.walls.push(e.i + 1); groups.set(sf.tile, gr);
       }
+      const allSame = groups.size === 1 && tiled === solid.length - (accE ? 1 : 0);
+      for (const gr of groups.values()) byArea(allSame ? 'Стены' : `${gr.walls.length > 1 ? 'Стены' : 'Стена'} ${gr.walls.join(', ')}`, gr.sf, Math.max(0, gr.area));
+      if (low) byArea('Низ стен', rs.wallLow, low);
+      if (accArea) byArea('Акцентная стена', rs.accent, accArea);
+      void P; void doors;
     } else {
       const per = 2 * (rs.HW + rs.HD) - 1.0;
       byArea('Цоколь', rs.plinth, per * rs.plinth.height);
@@ -651,7 +723,7 @@
   $('#fullView').addEventListener('click', () => {
     const st = $('.stage'), on = !st.classList.contains('fs');
     st.classList.toggle('fs', on); document.body.classList.toggle('noscroll', on);
-    $('#fullView').setAttribute('aria-label', on ? 'Свернуть' : 'Во весь экран'); $('#fullView').textContent = on ? '✕' : '⛶';
+    $('#fullView').setAttribute('aria-label', on ? 'Свернуть' : 'Во весь экран'); 
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.stage').classList.contains('fs')) $('#fullView').click(); });
   $('#printInv').addEventListener('click', () => printInvoice());
@@ -690,16 +762,13 @@
     const tline = (label, t) => mats.push({ label, name: t.name, size: sizeTitle(t), price: t.price });
     if (ROOMS[kind].plan) {
       const g = roomGeo(rs);
-      if (TILED[kind]) {
-        const accE = rs.accent && rs.accent.enabled ? accentEdge(rs, g) : null;
-        g.edges.filter(e => e.kind !== 'open').forEach(e => {
-          const t = byId(e === accE ? rs.accent.tile : wallSurf(rs, e).tile);
-          tline(`Стена ${e.i + 1}${e === g.door ? ' (с дверью)' : ''}`, t);
-        });
-        if (rs.wallLow.enabled) tline(`Низ стен до ${rs.wallLow.height.toFixed(2)} м`, byId(rs.wallLow.tile));
-      } else {
-        for (const sd of ROOMS[kind].surfaces) if (!sd.isFloor && rs[sd.key].enabled !== false) tline(sd.label, byId(rs[sd.key].tile));
-      }
+      const accE = rs.accent && rs.accent.enabled ? accentEdge(rs, g) : null;
+      if (kind === 'kitchen') tline('Фартук', byId(rs.apron.tile));
+      g.edges.filter(e => e.kind !== 'open').forEach(e => {
+        const sf = e === accE ? rs.accent : wallTile(rs, e, kind);
+        if (sf) tline(`Стена ${e.i + 1}${e === g.door ? ' (с дверью)' : ''}`, byId(sf.tile));
+      });
+      if (TILED[kind] && rs.wallLow.enabled) tline(`Низ стен до ${rs.wallLow.height.toFixed(2)} м`, byId(rs.wallLow.tile));
       tline('Пол', byId(rs.floor.tile));
     } else for (const sd of ROOMS[kind].surfaces) tline(sd.label, byId(rs[sd.key].tile));
     const grout = (GROUTS.find(g => g[0] === rs.grout) || [, ''])[1];

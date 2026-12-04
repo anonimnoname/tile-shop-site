@@ -28,7 +28,7 @@
     fabric2: () => std('fabric2', { color: 0xd6cfc4, roughness: 1 }),
     pillow: () => std('pillow', { color: 0x8a6a4f, roughness: 1 }),
     towel: () => std('towel', { color: 0xf1ece4, roughness: 1 }),
-    leaf: () => std('leaf', { color: 0x47704a, roughness: 0.7, flatShading: true }),
+    leaf: () => std('leaf', { color: 0x3d5e3f, roughness: 0.85 }),
     pot: () => std('pot', { color: 0xd9d2c7, roughness: 0.85 }),
     cap: () => std('cap', { color: 0x3f3d3a, roughness: 0.9 }),
     plaster: () => std('plaster', { color: 0xf3f0ea, roughness: 0.95 }),
@@ -553,7 +553,7 @@
       const n = small ? 5 : 9, base = small ? 0.16 : 0.42;
       for (let i = 0; i < n; i++) {
         const a = i / n * Math.PI * 2, rr = (small ? 0.06 : 0.12) * (0.5 + (i % 3) * 0.3);
-        const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(small ? 0.07 : 0.14 + (i % 2) * 0.04, 1), M.leaf());
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(small ? 0.07 : 0.14 + (i % 2) * 0.04, 20, 14), M.leaf());
         leaf.position.set(Math.cos(a) * rr, base + (h - base) * (0.4 + (i % 4) * 0.18), Math.sin(a) * rr);
         leaf.castShadow = true; g.add(leaf);
       }

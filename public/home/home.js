@@ -12,7 +12,7 @@
     // бегущая строка
     const words = STYLES.map(s => s.title).concat(SIZES.map(z => z.title));
     const run = words.map(w => `<span>${esc(w)}</span>`).join('');
-    $('#marquee').innerHTML = run + run;
+    $('#marquee').innerHTML = run;
     // форматы в масштабе с человеком 175 см
     const H = 250 / 175; // px на см
     $('#formatRow').innerHTML = SIZES.map(z => {
@@ -44,7 +44,7 @@
   function heroNow() {
     const rs = K.ctor.getState().bath, f = byId(rs.floor.tile), w = byId(rs.wall.tile);
     if (!f || !w) return;
-    $('#heroNow').innerHTML = `<canvas width="88" height="88"></canvas><div><b>${esc(w.name)} ${sizeTitle(w)}</b>стены · пол: ${esc(f.name)} ${sizeTitle(f)}</div>`;
+    $('#heroNow').innerHTML = `<canvas width="88" height="88"></canvas><div><b class="crate">${esc(w.name)}<span>${sizeTitle(w)}</span></b>стены · пол ${esc(f.name)} ${sizeTitle(f)}</div>`;
     $('#heroNow canvas').getContext('2d').drawImage(T.swatch(w, 88, 88, { across: 1.2 }), 0, 0);
   }
 

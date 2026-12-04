@@ -11,7 +11,7 @@
 .cl-sum { text-align: right; font-weight: 700; white-space: nowrap; font-size: 14px; }
 .cl-del { display: block; margin: 8px 0 0 auto; border: 0; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
 .qty { display: flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 13px; color: var(--muted); }
-.qty button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--bg); font-weight: 800; cursor: pointer; }
+.qty button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-weight: 600; cursor: pointer; }
 .qty input { width: 48px; height: 30px; text-align: center; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); font-weight: 700; }
 .cart-total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; font-size: 18px; }
 .cart-total small { color: var(--muted); font-size: 13px; margin-left: 6px; }
@@ -23,7 +23,7 @@
 .seg legend { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
 .seg label { display: inline-flex !important; margin: 0 6px 6px 0 !important; }
 .seg input { position: absolute; opacity: 0; }
-.seg span { padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--line); font-weight: 700; color: var(--text); cursor: pointer; transition: .25s; }
+.seg span { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); font-weight: 500; color: var(--text); cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
 .seg input:checked + span { background: var(--text); color: var(--bg); border-color: var(--text); }
 .seg input:focus-visible + span { outline: 2px solid var(--accent); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }

@@ -1,2 +1,7 @@
 /* Каталог: фильтры */
 .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+
+.cat-search { display: flex; align-items: center; gap: 8px; max-width: 480px; margin: 0 0 16px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: border-color .2s; }
+.cat-search:focus-within { border-color: var(--accent); }
+.cat-search svg { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; }
+.cat-search input { flex: 1; min-width: 0; height: 44px; border: 0; background: none; outline: none; font-size: 16px; }
